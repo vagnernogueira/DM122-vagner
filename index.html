@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="description" content="Lista de Compras - PWA para gerenciar seus itens de compra">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Lista de Compras">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <title>Lista de Compras - PWA</title>
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="tailwind.min.css">
+    
+    <style>
+        /* Classes específicas para itens da lista que serão criados dinamicamente */
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease;
+        }
+        .list-item:last-child {
+            border-bottom: 0;
+        }
+        .list-item:hover {
+            background-color: #f9fafb;
+        }
+        .list-item.completed {
+            opacity: 0.7;
+        }
+        .list-item.completed .item-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .item-checkbox {
+            margin-right: 1rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+        .item-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-text {
+            font-size: 1rem;
+            color: #1f2937;
+        }
+        .item-quantity {
+            background-color: #c8e6c9;
+            color: #4CAF50;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+        .edit-btn, .delete-btn {
+            background: transparent;
+            border: 0;
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+            font-size: 1.125rem;
+        }
+        .edit-btn:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+        .filter-btn.active {
+            background-color: #4CAF50 !important;
+            color: white !important;
+            border-color: #4CAF50 !important;
+        }
+        /* CSS para Toast  */
+        #toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background-color: #1f2937;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        #toast:not(.hidden) {
+            display: block;
+        }
+        
+        .toast.success {
+            background-color: #10b981 !important;
+        }
+        .toast.error {
+            background-color: #ef4444 !important;
+        }
+        .toast.warning {
+            background-color: #f59e0b !important;
+        }
+        .fade-out {
+            animation: fadeOut 0.3s ease forwards;
+        }
+        
+        /* CSS necessário para o Dialog */
+        #install-prompt {
+            border: none;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            max-width: 24rem;
+            width: 91.666667%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        #install-prompt::backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        @media (min-width: 768px) {
+            #install-prompt {
+                width: auto;
+            }
+        }
+    </style>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="font-sans leading-relaxed text-gray-800 bg-gray-100 text-base min-h-screen">
+    <h1>PWA Compras</h1>
+</body>
+</html>
