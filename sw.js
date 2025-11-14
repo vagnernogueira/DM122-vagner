@@ -128,7 +128,7 @@ function isStaticAsset(request) {
            pathname.endsWith('.webp');
 }
 
-// Verificar se é uma requisição de API
+// Verificar se é uma requisição de API (NÃO TESTADO!)
 function isApiRequest(request) {
     const url = new URL(request.url);
     return url.pathname.startsWith('/api/');
@@ -171,7 +171,7 @@ async function handleStaticAsset(request) {
     }
 }
 
-// Network First - APIs
+// Network First - APIs (NÃO TESTADO!)
 async function handleApiRequest(request) {
     try {
         const networkResponse = await fetch(request);
@@ -264,7 +264,7 @@ async function handleOtherRequests(request) {
     }
 }
 
-// Background Sync (para futuras funcionalidades)
+// Background Sync (para futuras funcionalidades - NÃO TESTADO!)
 self.addEventListener('sync', event => {
     console.log('🔄 Service Worker: Sincronização em background acionada');
     
@@ -273,11 +273,12 @@ self.addEventListener('sync', event => {
     }
 });
 
+// Função para realizar sincronização em background (NÃO TESTADO!)
 async function doBackgroundSync() {
     try {
         console.log('🔄 Service Worker: Executando sincronização em background');
         
-        // Aqui você pode implementar sincronização de dados
+        // DEV NOTE - Aqui seria implementado a sincronização de dados
         // Por exemplo, enviar dados pendentes para o servidor
         
         // Notificar as abas abertas sobre a sincronização
@@ -302,7 +303,7 @@ async function doBackgroundSync() {
     }
 }
 
-// Push Notifications (para futuras funcionalidades)
+// Push Notifications (para futuras funcionalidades - NÃO TESTADO!)
 self.addEventListener('push', event => {
     console.log('🔔 Service Worker: Mensagem push recebida');
     
@@ -334,7 +335,7 @@ self.addEventListener('push', event => {
     );
 });
 
-// Notification Click
+// Notification Click (NÃO TESTADO!)
 self.addEventListener('notificationclick', event => {
     console.log('👆 Service Worker: Clique na notificação recebido');
     
@@ -347,7 +348,7 @@ self.addEventListener('notificationclick', event => {
     }
 });
 
-// Message handler para comunicação com a aplicação
+// Message handler para comunicação com a aplicação (NÃO TESTADO!)
 self.addEventListener('message', event => {
     console.log('💬 Service Worker: Mensagem recebida:', event.data);
     
