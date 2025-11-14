@@ -1,8 +1,16 @@
+/**
+ * ----------------------------------------------------------------------------
+ * Service Worker para Lista de Compras PWA
+ * ----------------------------------------------------------------------------
+ */
+
 const CACHE_NAME = 'shopping-list-v5';
 const STATIC_CACHE = 'shopping-list-static-v5';
 const DYNAMIC_CACHE = 'shopping-list-dynamic-v5';
 
-// Arquivos estáticos para cache
+/**
+ * Arquivos estáticos para cache
+ */
 const STATIC_FILES = [
     './',
     './index.html',
@@ -22,14 +30,18 @@ const STATIC_FILES = [
     './icons/icon-512x512.png'
 ];
 
-// Recursos dinâmicos que podem ser cacheados
+/**
+ * Recursos dinâmicos que podem ser cacheados
+ */
 const CACHEABLE_PATHS = [
     '/api/',
     '/images/',
     '/icons/'
 ];
 
-// Instalar Service Worker
+/**
+ * Evento de instalação do Service Worker
+ */
 self.addEventListener('install', event => {
     console.log('🔧 Service Worker: Instalando...');
     
@@ -61,7 +73,9 @@ self.addEventListener('install', event => {
     );
 });
 
-// Ativar Service Worker
+/**
+ * Evento de ativação do Service Worker
+ */
 self.addEventListener('activate', event => {
     console.log('✅ Service Worker: Ativando...');
     
@@ -87,7 +101,14 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Interceptar requisições (Fetch)
+/**
+ * Evento de interceptação de requisições (fetch)
+ * Incluído funcionalidades de cache avançadas e tratamento de erros
+ * Estratégias de cache:
+ * - Cache First para recursos estáticos
+ * - Network First para APIs (para FUTURAS FUNCIONALIDADES)
+ * - Stale While Revalidate para outros recursos
+ */
 self.addEventListener('fetch', event => {
     const { request } = event;
     const url = new URL(request.url);
@@ -128,7 +149,7 @@ function isStaticAsset(request) {
            pathname.endsWith('.webp');
 }
 
-// Verificar se é uma requisição de API (NÃO TESTADO!)
+// Verificar se é uma requisição de API
 function isApiRequest(request) {
     const url = new URL(request.url);
     return url.pathname.startsWith('/api/');
@@ -171,7 +192,7 @@ async function handleStaticAsset(request) {
     }
 }
 
-// Network First - APIs (NÃO TESTADO!)
+// Network First - APIs
 async function handleApiRequest(request) {
     try {
         const networkResponse = await fetch(request);
@@ -264,7 +285,9 @@ async function handleOtherRequests(request) {
     }
 }
 
-// Background Sync (para futuras funcionalidades - NÃO TESTADO!)
+/**
+ * Evento de sincronização em background (para FUTURAS FUNCIONALIDADES)
+ */
 self.addEventListener('sync', event => {
     console.log('🔄 Service Worker: Sincronização em background acionada');
     
@@ -273,7 +296,7 @@ self.addEventListener('sync', event => {
     }
 });
 
-// Função para realizar sincronização em background (NÃO TESTADO!)
+// Função para realizar sincronização em background
 async function doBackgroundSync() {
     try {
         console.log('🔄 Service Worker: Executando sincronização em background');
@@ -303,7 +326,9 @@ async function doBackgroundSync() {
     }
 }
 
-// Push Notifications (para futuras funcionalidades - NÃO TESTADO!)
+/**
+ * Evento de push notification (para FUTURAS FUNCIONALIDADES)
+ */
 self.addEventListener('push', event => {
     console.log('🔔 Service Worker: Mensagem push recebida');
     
@@ -335,7 +360,9 @@ self.addEventListener('push', event => {
     );
 });
 
-// Notification Click (NÃO TESTADO!)
+/**
+ * Evento de Notification Click (para FUTURAS FUNCIONALIDADES)
+ */
 self.addEventListener('notificationclick', event => {
     console.log('👆 Service Worker: Clique na notificação recebido');
     
@@ -348,7 +375,9 @@ self.addEventListener('notificationclick', event => {
     }
 });
 
-// Message handler para comunicação com a aplicação (NÃO TESTADO!)
+/**
+ * Evento de Message handler para comunicação com a aplicação (para FUTURAS FUNCIONALIDADES)
+ */
 self.addEventListener('message', event => {
     console.log('💬 Service Worker: Mensagem recebida:', event.data);
     
