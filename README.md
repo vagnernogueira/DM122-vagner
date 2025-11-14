@@ -275,7 +275,7 @@ User Interface ←→ App Controller ←→ Database Layer
 - ✅ **Logging**: Sistema de logs para debug e monitoramento
 - ✅ **Código Limpo**: ES6+, async/await, classes, documentação inline via comentários
 
-## � Personalização e Extensões
+## ⚙️ Personalização e Extensões
 
 ### Alterando Aparência
 As cores principais são definidas no arquivo `tailwind.min.css`:
